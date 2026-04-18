@@ -1,0 +1,335 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'DM Sans', sans-serif; background: #f7f4ef; color: #1a1a1a; }
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    background: #fff;
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: 100vh;
+  }
+
+  /* LEFT SIDEBAR */
+  .sidebar {
+    background: #1c2b3a;
+    color: #e8e2d8;
+    padding: 48px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+  .name-block { border-bottom: 1px solid rgba(255,255,255,0.12); padding-bottom: 28px; }
+  .name-block h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.15;
+    letter-spacing: -0.3px;
+  }
+  .name-block .title {
+    font-size: 11px;
+    font-weight: 400;
+    color: #c2a96e;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 10px;
+    line-height: 1.6;
+  }
+  .sidebar-section h3 {
+    font-size: 9px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    color: #c2a96e;
+    margin-bottom: 14px;
+  }
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .contact-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    opacity: 0.7;
+  }
+  .contact-item span { font-size: 12px; line-height: 1.5; color: #c8c0b4; }
+  .contact-item a { font-size: 12px; color: #c8c0b4; text-decoration: none; }
+
+  .skill-tag {
+    display: inline-block;
+    background: rgba(194,169,110,0.15);
+    border: 1px solid rgba(194,169,110,0.3);
+    color: #d4bc84;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 3px;
+    margin: 3px 3px 3px 0;
+    line-height: 1.4;
+  }
+  .tool-group { margin-bottom: 14px; }
+  .tool-group-label { font-size: 11px; color: rgba(255,255,255,0.4); margin-bottom: 6px; font-weight: 400; }
+
+  .soft-skill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .soft-skill-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #c2a96e;
+    flex-shrink: 0;
+  }
+  .soft-skill span { font-size: 12px; color: #c8c0b4; }
+
+  /* RIGHT MAIN */
+  .main { padding: 48px 44px; display: flex; flex-direction: column; gap: 36px; }
+
+  .section-label {
+    font-size: 9px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    color: #c2a96e;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #e8e2d8;
+  }
+
+  .summary-text {
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: #3a3a3a;
+    font-weight: 300;
+  }
+
+  .job { margin-bottom: 28px; padding-bottom: 28px; border-bottom: 1px solid #f0ebe3; }
+  .job:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .job-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px; }
+  .job-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: #1c2b3a;
+    line-height: 1.2;
+  }
+  .job-date {
+    font-size: 11px;
+    color: #fff;
+    background: #1c2b3a;
+    padding: 3px 9px;
+    border-radius: 2px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-weight: 400;
+  }
+  .job-company {
+    font-size: 12px;
+    color: #c2a96e;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+  .job-bullets { list-style: none; padding: 0; }
+  .job-bullets li {
+    font-size: 13px;
+    line-height: 1.75;
+    color: #444;
+    padding-left: 14px;
+    position: relative;
+    margin-bottom: 5px;
+    font-weight: 300;
+  }
+  .job-bullets li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 5px;
+    height: 1px;
+    background: #c2a96e;
+  }
+
+  .edu-item { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+  .edu-deg { font-family: 'Cormorant Garamond', serif; font-size: 16px; font-weight: 600; color: #1c2b3a; }
+  .edu-school { font-size: 12px; color: #888; margin-top: 2px; }
+  .edu-year { font-size: 11px; color: #bbb; }
+
+  @media print {
+    body { background: #fff; }
+    .page { max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="name-block">
+      <h1>David W.<br>Wafula</h1>
+      <div class="title">Customer Operations<br>& Success Specialist</div>
+    </div>
+
+    <div class="sidebar-section">
+      <h3>Contact</h3>
+      <div class="contact-item">
+        <svg class="contact-icon" viewBox="0 0 16 16" fill="none">
+          <path d="M2 4l6 4 6-4M2 4h12v9H2z" stroke="#c2a96e" stroke-width="1.2" stroke-linejoin="round"/>
+        </svg>
+        <a href="mailto:davidwafula1901@gmail.com">davidwafula1901@gmail.com</a>
+      </div>
+      <div class="contact-item">
+        <svg class="contact-icon" viewBox="0 0 16 16" fill="none">
+          <path d="M3 2.5C3 2.5 5 2 5.5 4c.3 1.1-.5 2-.5 2s1.5 2.5 4.5 4c0 0 .9-.8 2-1 .5-.1 1.3.2 2 1.5.4.8-.5 2-1.5 2C8 13.5 2.5 8 2 5c-.3-1.5.5-2.5 1-2.5z" stroke="#c2a96e" stroke-width="1.2"/>
+        </svg>
+        <span>+254 111 242 410</span>
+      </div>
+      <div class="contact-item">
+        <svg class="contact-icon" viewBox="0 0 16 16" fill="none">
+          <path d="M8 1.5C5.5 1.5 3.5 3.5 3.5 6c0 3.5 4.5 8.5 4.5 8.5s4.5-5 4.5-8.5C12.5 3.5 10.5 1.5 8 1.5z" stroke="#c2a96e" stroke-width="1.2"/>
+          <circle cx="8" cy="6" r="1.5" stroke="#c2a96e" stroke-width="1.2"/>
+        </svg>
+        <span>Nairobi, Kenya<br><em style="font-size:11px;opacity:0.6">Open to remote roles</em></span>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <h3>Core Skills</h3>
+      <div class="soft-skill"><div class="soft-skill-dot"></div><span>High-volume inquiry management</span></div>
+      <div class="soft-skill"><div class="soft-skill-dot"></div><span>SLA compliance & reporting</span></div>
+      <div class="soft-skill"><div class="soft-skill-dot"></div><span>Multichannel support (phone, email, chat)</span></div>
+      <div class="soft-skill"><div class="soft-skill-dot"></div><span>Escalation handling</span></div>
+      <div class="soft-skill"><div class="soft-skill-dot"></div><span>CRM administration</span></div>
+      <div class="soft-skill"><div class="soft-skill-dot"></div><span>Quality assurance monitoring</span></div>
+      <div class="soft-skill"><div class="soft-skill-dot"></div><span>Cross-functional collaboration</span></div>
+      <div class="soft-skill"><div class="soft-skill-dot"></div><span>Business writing & documentation</span></div>
+    </div>
+
+    <div class="sidebar-section">
+      <h3>Tools & Platforms</h3>
+      <div class="tool-group">
+        <div class="tool-group-label">CRM Systems</div>
+        <span class="skill-tag">Zendesk</span>
+        <span class="skill-tag">Salesforce</span>
+        <span class="skill-tag">HubSpot</span>
+        <span class="skill-tag">Freshdesk</span>
+        <span class="skill-tag">Zoho Desk</span>
+      </div>
+      <div class="tool-group">
+        <div class="tool-group-label">Ticketing</div>
+        <span class="skill-tag">Jira Service Desk</span>
+        <span class="skill-tag">ServiceNow</span>
+        <span class="skill-tag">Spiceworks</span>
+      </div>
+      <div class="tool-group">
+        <div class="tool-group-label">Collaboration</div>
+        <span class="skill-tag">Slack</span>
+        <span class="skill-tag">MS Teams</span>
+        <span class="skill-tag">Zoom</span>
+        <span class="skill-tag">Confluence</span>
+      </div>
+      <div class="tool-group">
+        <div class="tool-group-label">Remote Support</div>
+        <span class="skill-tag">TeamViewer</span>
+        <span class="skill-tag">AnyDesk</span>
+        <span class="skill-tag">Remote Desktop</span>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <h3>Education</h3>
+      <div style="margin-bottom:16px">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:600;color:#fff;line-height:1.2">BSc Computer Technology</div>
+        <div style="font-size:12px;color:#c2a96e;margin-top:3px">Maseno University</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.35);margin-top:2px">2019 — 2023</div>
+      </div>
+      <div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:600;color:#fff;line-height:1.2">KCSE Certificate</div>
+        <div style="font-size:12px;color:#c2a96e;margin-top:3px">St. Anthony's Boys, Kitale</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main">
+
+    <div>
+      <div class="section-label">Profile</div>
+      <p class="summary-text">
+        Customer operations professional with hands-on experience in high-volume, international service environments. Comfortable managing complex escalations from start to resolution while keeping customer satisfaction high and SLA targets intact. Works across email, phone, and live chat with an equal level of care for each channel. Uses enterprise CRM platforms including Zendesk and Salesforce day-to-day, and brings a calm, solution-first approach to every interaction regardless of complexity.
+      </p>
+    </div>
+
+    <div>
+      <div class="section-label">Work Experience</div>
+
+      <div class="job">
+        <div class="job-header">
+          <div class="job-title">Customer Operations Expert</div>
+          <div class="job-date">Jul 2025 — Present</div>
+        </div>
+        <div class="job-company">Teleperformance</div>
+        <ul class="job-bullets">
+          <li>Handle end-to-end customer lifecycles through professional email correspondence, making sure every case reaches a clear and timely resolution without unnecessary back-and-forth.</li>
+          <li>Work through complex escalations from customers who have had difficult experiences, applying patience and structured problem-solving to turn frustrating situations into positive outcomes.</li>
+          <li>Maintain 100% compliance with international data security standards and internal SLA requirements across every customer interaction.</li>
+          <li>Record all interactions within the CRM with accuracy and enough detail that any team member picking up a case has full context without needing to contact the customer again.</li>
+          <li>Review customer feedback regularly to spot patterns in service delivery, then flag those trends to the right teams to help drive process improvements.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <div class="job-title">Customer Service Representative</div>
+          <div class="job-date">Sep 2024 — Apr 2025</div>
+        </div>
+        <div class="job-company">Telesky Limited</div>
+        <ul class="job-bullets">
+          <li>Provided full-service support through phone, email, and live chat, consistently receiving strong satisfaction scores from a varied customer base.</li>
+          <li>Took technical or complex product information and translated it into clear, friendly guidance that customers could act on right away, regardless of their technical background.</li>
+          <li>Coordinated with internal specialist teams when issues required deeper investigation, keeping customers updated throughout and ensuring no case slipped through the cracks.</li>
+          <li>Followed established protocols and international customer care standards consistently, contributing to a reliable and on-brand experience across every touchpoint.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <div class="job-title">Customer Support & Technical Liaison</div>
+          <div class="job-date">Jun 2023 — Jan 2024</div>
+        </div>
+        <div class="job-company">Tromex Designs</div>
+        <ul class="job-bullets">
+          <li>Served as the first point of contact for end-users reaching out with hardware and software issues, making sure each request was understood and handled with the right level of urgency.</li>
+          <li>Wrote clear technical resolution guides and standard operating procedures that the team could reference when similar issues came up again, cutting repeat resolution times.</li>
+          <li>Organized and prioritized incoming service requests based on business impact to keep client downtime to a minimum and ensure high-value cases were always moving forward.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
